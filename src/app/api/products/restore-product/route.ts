@@ -6,7 +6,7 @@ export async function PUT(req: NextRequest) {
   const productId = searchParams.get("id");
   try {
     const connection = await dbConfig();
-    const result = await connection!.query(
+    await connection!.query(
       "UPDATE Products SET is_deleted = FALSE, updated_by = 'admin' WHERE product_id = ?;",
       [productId]
     );

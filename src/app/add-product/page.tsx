@@ -1,7 +1,7 @@
 "use client";
 import Navbar from "@/components/Navbar";
 import { Product } from "@/types/Product";
-import axios, { AxiosResponse } from "axios";
+import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
@@ -80,20 +80,14 @@ export default function AddProduct() {
             <legend className="fieldset-legend text-base capitalize">
               What is the product name ? <span className="text-error">*</span>
             </legend>
-            <select
-              className="select select-primary w-full"
+            <input
+              type="text"
+              className="input input-primary w-full"
               value={product.product_name}
               onChange={(e) =>
                 setProduct({ ...product, product_name: e.target.value })
               }
-            >
-              <option value="">Select product</option>
-              {["Product A", "Product B"].map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
+            />
           </fieldset>
           {/* Description */}
           <fieldset className="fieldset">

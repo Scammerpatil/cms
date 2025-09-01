@@ -20,7 +20,7 @@ const dbConfig = async () => {
       created_by    VARCHAR(50) NOT NULL,
       created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       updated_by    VARCHAR(50),
-      updated_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      updated_at    TIMESTAMP,
       is_deleted    BOOLEAN DEFAULT FALSE
       );
     `;

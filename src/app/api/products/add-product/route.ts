@@ -12,16 +12,17 @@ export async function POST(req: NextRequest) {
       );
     }
     const query = `
-      INSERT INTO Products (product_name, product_desc, created_by, status)
-      VALUES (?, ?, ?, ?)
+      INSERT INTO Products (product_name, product_desc, created_by, updated_at, status)
+      VALUES (?, ?, ?, ?, ?)
     `;
     const values = [
       product.product_name,
       product.product_desc,
       product.created_by,
+      new Date(),
       product.status,
     ];
-    const [result] = await connection.execute(query, values);
+    await connection.execute(query, values);
     return NextResponse.json(
       { message: "Product added successfully" },
       { status: 201 }

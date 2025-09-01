@@ -10,10 +10,14 @@ export async function PUT(req: NextRequest) {
       SET 
         product_desc = '${formData.product_desc}', 
         updated_by = 'editor', 
+        updated_at = '${new Date()
+          .toISOString()
+          .slice(0, 19)
+          .replace("T", " ")}',
         status = '${formData.status}'
       WHERE product_id = ${formData.product_id};
     `;
-    const result = await connection!.query(query);
+    await connection!.query(query);
     return NextResponse.json({ message: "Product updated successfully!" });
   } catch (error) {
     console.log("Something went wrong!!!", error);

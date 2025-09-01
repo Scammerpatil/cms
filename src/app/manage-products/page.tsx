@@ -125,7 +125,7 @@ export default function ManageProducts() {
               ? Array(6)
                   .fill(null)
                   .map((_, index) => <SkeletonLoader key={index} />)
-              : products.map((product, index) => (
+              : products.map((product) => (
                   <tr key={product.product_id}>
                     <th className="p-4">{product.product_id}</th>
                     <td className="p-4">{product.product_name}</td>
